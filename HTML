@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر</title>
+
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #fff8f0;
+            text-align: center;
+        }
+        header {
+            background-color: #ff6f61;
+            color: white;
+            padding: 50px 20px;
+        }
+        main {
+            padding: 50px 20px;
+        }
+        .gmail-icon {
+            font-size: 2.8em;
+            color: #d93025;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .gmail-icon:hover {
+            transform: scale(1.2);
+        }
+        footer {
+            background-color: #ff6f61;
+            color: white;
+            padding: 15px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>متجر</h1>
+</header>
+
+<main>
+    <h2>تواصل معنا</h2>
+    <p>اضغط على أيقونة Gmail للتواصل:</p>
+
+    <!-- أيقونة Gmail -->
+    <i class="fa-solid fa-envelope gmail-icon" onclick="openEmail()"></i>
+</main>
+
+<footer>
+    &copy; 2026 متجر
+</footer>
+
+<script>
+    // البريد مشفر باستخدام ASCII
+    const encodedEmail = [
+        121,97,114,101,110,102,97,116,104,121,54,53,
+        64,
+        103,109,97,105,108,
+        46,
+        99,111,109
+    ];
+
+    function openEmail() {
+        let email = "";
+        for (let i = 0; i < encodedEmail.length; i++) {
+            email += String.fromCharCode(encodedEmail[i]);
+        }
+        window.location.href = "mailto:" + email;
+    }
+</script>
+
+</body>
+</html>
